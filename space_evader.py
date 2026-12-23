@@ -1,4 +1,5 @@
 import random
+from pygame import Rect
 
 WIDTH = 800
 HEIGHT = 600
