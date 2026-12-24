@@ -35,10 +35,15 @@ def update():
             player.x, star.y, meteor.y = 375, 0, -150
         return    
 
-    if keyboard.left and player.x > 0:
+    if keyboard.left:
         player.x -= 6
-    if keyboard.right and player.x < WIDTH - player.width:
+    if keyboard.right:
         player.x += 6
+
+    if player.left < 0:
+        player.left = 0
+    if player.right > WIDTH:
+        player.right = WIDTH
 
     star.y += speed
     meteor.y += speed + 1
