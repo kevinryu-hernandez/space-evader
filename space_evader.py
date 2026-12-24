@@ -1,13 +1,13 @@
+import pgzrun
 import random
-from pygame import Rect
 
 WIDTH = 800
 HEIGHT = 600
 TITLE = "Space Evader"
 
-player = Rect(375, 520, 50, 50)
-star = Rect(random.randint(20, 760), 0, 25, 25)
-meteor = Rect(random.randint(20, 750), -150, 45, 45)
+player = Actor("player", (400, 540))
+star = Actor("star", (random.randint(20, 760), 0))
+meteor = Actor("meteor", (random.randint(20, 750), -150))
 
 score = 0
 lives = 3
@@ -17,9 +17,9 @@ game_over = False
 def draw():
     screen.fill((10, 15, 35))
     if not game_over:
-        screen.draw.filled_rect(player, "cyan")
-        screen.draw.filled_rect(star, "yellow")
-        screen.draw.filled_rect(meteor, "red")
+        player.draw()
+        star.draw()
+        meteor.draw()
         screen.draw.text(f"Score: {score}", (15, 15), fontsize=32, color="white")
         screen.draw.text(f"Lives: {lives}", (670, 15), fontsize=32, color="orange")
     else:
@@ -59,3 +59,5 @@ def update():
         meteor.y, meteor.x = 0, random.randint(20, 750)
         if lives <= 0:
             game_over = True
+
+pgzrun.go()
